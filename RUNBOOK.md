@@ -48,19 +48,20 @@ Quotas are the cost control. On free model tiers the binding limit is the provid
 if lessons start failing with "model unavailable", lower `LEPENSEUR_SITE_BUILDS_DAILY` and
 `LEPENSEUR_MODEL_CONCURRENCY`.
 
-## Deploy on Hugging Face Spaces (free)
+## Deploy for free: Render (backend) + Vercel (front end)
 
-1. Create a **private** dataset repository for backups, e.g. `you/lepenseur-backup`.
-2. Create a Space, SDK **Docker**, and push this repository (the `README.md` front matter already
-   sets `sdk: docker` and `app_port: 7860`).
-3. Space secrets: `NVIDIA_API_KEY` (and `OPENROUTER_API_KEY`), `HF_TOKEN` (a token that can write
-   to the dataset), `LEPENSEUR_BACKUP=hf://datasets/you/lepenseur-backup`.
-4. Space variables as needed (`LEPENSEUR_SITE_BUILDS_DAILY` etc.).
+Hugging Face no longer offers free Docker Spaces, so the backend runs on Render's free Docker
+web service and uses a free **private Hugging Face dataset** only as its backup store.
 
-Use the Space's direct URL (`https://<owner>-<space>.hf.space`), not the huggingface.co page that
-embeds it. A cookie set inside a cross-site iframe is not sent back with the default
-`SameSite=Lax`. If embedding matters, set `LEPENSEUR_COOKIE_SAMESITE=none`; the cross-site check
-on state-changing requests stays on either way.
+1. Create a **private** dataset `you/lepenseur-backup` and a **Write** token (`HF_TOKEN`).
+2. Push the repository to GitHub. In Render choose New, Blueprint, pick the repository; it reads
+   `render.yaml`. Set the secrets it asks for: `NVIDIA_API_KEY`, `OPENROUTER_API_KEY`, `HF_TOKEN`,
+   `LEPENSEUR_BACKUP=hf://datasets/you/lepenseur-backup`.
+3. Put the service's URL in `vercel.json` (both rewrite destinations), deploy the repository on
+   Vercel (framework Other), then set `LEPENSEUR_ALLOWED_ORIGINS` on Render to the Vercel URL.
+
+A free Render service sleeps after 15 idle minutes and wakes in about a minute. Its disk is not
+kept, so the backup restores the database on every start.
 
 The container's disk is wiped on every restart. The database comes back from the latest backup;
 anything written since that backup is lost, at most `LEPENSEUR_BACKUP_INTERVAL` seconds of it. A

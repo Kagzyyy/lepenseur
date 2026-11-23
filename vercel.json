@@ -6,8 +6,8 @@
   "outputDirectory": "lepenseur/static",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://REPLACE-WITH-OWNER-SPACE.hf.space/api/:path*" },
-    { "source": "/healthz", "destination": "https://REPLACE-WITH-OWNER-SPACE.hf.space/healthz" },
+    { "source": "/api/:path*", "destination": "https://lepenseur.onrender.com/api/:path*" },
+    { "source": "/healthz", "destination": "https://lepenseur.onrender.com/healthz" },
     { "source": "/static/:path*", "destination": "/:path*" }
   ],
   "headers": [

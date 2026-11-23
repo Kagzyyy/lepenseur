@@ -1,0 +1,21 @@
+# Render blueprint: the backend as one free Docker web service. Secrets are set in the dashboard.
+services:
+  - type: web
+    name: lepenseur
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: HF_TOKEN
+        sync: false
+      - key: LEPENSEUR_BACKUP
+        sync: false
+      - key: LEPENSEUR_ALLOWED_ORIGINS
+        sync: false
+      - key: LEPENSEUR_COOKIE_SECURE
+        value: "1"
