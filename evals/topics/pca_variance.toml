@@ -1,0 +1,14 @@
+title = "PCA as variance maximisation"
+suite = "dev"
+target = "The unit vector u maximising the variance of the projection u^T x of centred data with covariance S is the eigenvector of S with the largest eigenvalue."
+knowledge = "linear algebra up to eigenvectors, basic calculus"
+
+# Intermediate statements a correct derivation should contain. Drafted by Claude on 2026-11-16,
+# independently of the Nemotron models that build the derivations. Not yet reviewed by a person.
+key_claims = [
+    "The variance of the projection u^T x of centred data is u^T S u.",
+    "The problem is to maximise u^T S u subject to u^T u = 1.",
+    "The Lagrangian is u^T S u - lambda (u^T u - 1).",
+    "Setting the gradient of the Lagrangian to zero gives S u = lambda u.",
+    "At a stationary point the variance u^T S u equals lambda, so the maximum is the largest eigenvalue.",
+]

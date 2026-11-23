@@ -1,0 +1,14 @@
+title = "Period of a simple pendulum"
+suite = "heldout"
+target = "For small angles, a pendulum of length l under gravity g has period T = 2 * pi * sqrt(l / g)."
+knowledge = "Newton's second law, single-variable calculus"
+
+# Intermediate statements a correct derivation should contain. Drafted by Claude on 2026-11-16,
+# independently of the Nemotron models that build the derivations. Not yet reviewed by a person.
+key_claims = [
+    "The tangential component of gravity on the bob is -m g sin(theta).",
+    "The tangential acceleration is l times the second derivative of theta.",
+    "Newton's second law gives theta'' = -(g / l) sin(theta).",
+    "For small angles sin(theta) is approximately theta, giving theta'' = -(g / l) theta.",
+    "theta'' = -omega^2 theta has solutions cos(omega t), with omega = sqrt(g / l) and period 2 pi / omega.",
+]

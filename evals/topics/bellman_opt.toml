@@ -1,0 +1,14 @@
+title = "Bellman optimality equation"
+suite = "dev"
+target = "The optimal state-value function satisfies V*(s) = max_a sum_s' P(s'|s,a) [R(s,a,s') + gamma V*(s')]."
+knowledge = "conditional expectation, Markov decision process definitions"
+
+# Intermediate statements a correct derivation should contain. Drafted by Claude on 2026-11-16,
+# independently of the Nemotron models that build the derivations. Not yet reviewed by a person.
+key_claims = [
+    "The optimal value function is V*(s) = max over policies pi of V^pi(s).",
+    "V*(s) = max_a Q*(s, a).",
+    "Q*(s, a) = sum_s' P(s'|s,a) [R(s,a,s') + gamma V*(s')].",
+    "The return satisfies G_t = R_{t+1} + gamma G_{t+1}.",
+    "By the Markov property, the expected future return from s' depends only on s'.",
+]

@@ -1,0 +1,5 @@
+*
+!vercel.json
+!lepenseur/
+!lepenseur/static/
+!lepenseur/static/**

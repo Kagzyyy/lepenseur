@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn artificial intelligence and mathematics from first principles. Your knowledge graph starts empty and grows with every topic you ask about.">
+<meta name="color-scheme" content="dark">
+<title>LePenseur</title>
+<link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/static/app.css">
+<script defer src="/static/vendor/katex/katex.min.js"></script>
+<script defer src="/static/vendor/katex/auto-render.min.js"></script>
+<script defer src="/static/graph.js"></script>
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<div class="top">
+  <span class="brand">LE<i>PENSEUR</i></span><span class="dim">first-principles AI &amp; mathematics</span><span class="sp"></span>
+  <nav><a id="navGraph" class="hidden">graph</a><a id="navStats">numbers</a><a id="navData" class="hidden">my data</a>
+    <span id="who" class="dim"></span><button id="logout" class="hidden">log out</button></nav>
+</div>
+<main id="main">
+
+<div id="auth" class="hidden">
+  <h1>Learn AI and mathematics from first principles.</h1>
+  <p>Ask about any topic. LePenseur builds a lesson from the ground up, and every topic you ask about becomes a node in a knowledge graph that starts empty and grows with you.</p>
+  <fieldset class="box c-orange"><legend>sign in</legend>
+    <input id="user" placeholder="username" autocomplete="username" maxlength="24">
+    <input id="pass" type="password" placeholder="password (8+ characters)" autocomplete="current-password" maxlength="200">
+    <div class="row"><button class="primary" id="login">log in</button><button id="signup">create account</button></div>
+    <div class="err" id="authErr" role="alert"></div>
+    <div class="dim">An account keeps your graph and progress so you can pick up where you stopped.</div>
+  </fieldset>
+</div>
+
+<div id="graphView" class="hidden">
+  <aside id="gSearch" aria-label="Search and categories">
+    <div class="search">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6 14 14"/></svg>
+      <input id="gFind" type="search" placeholder="Find a topic in your graph" aria-label="Find a topic" maxlength="80">
+    </div>
+    <label class="toggle"><input type="checkbox" id="gGhosts" checked> show suggested neighbours</label>
+    <div class="areas-h">Categories</div>
+    <div class="areas" id="gAreas"></div>
+  </aside>
+
+  <div id="gStage">
+    <canvas id="kg" tabindex="0" role="img" aria-label="Your knowledge graph. Use the list of topics to read it with a keyboard or screen reader."></canvas>
+
+    <div class="hud zoom" role="group" aria-label="Graph controls">
+      <button id="zFilter" aria-label="Show search and categories" title="Search and categories"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M4.5 8h7M7 12.5h2"/></svg></button>
+      <button id="zIn" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+      <button id="zOut" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+      <button id="zFit" aria-label="Fit the graph to the screen" title="Fit to screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
+      <button id="zList" aria-label="Show or hide your topics" title="Your topics" aria-controls="gList"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></svg></button>
+    </div>
+
+    <div class="hud hidden" id="gEmpty">
+      <div>
+        <h1>Your knowledge graph is empty.</h1>
+        <p>Ask about any topic in artificial intelligence or mathematics. You get a lesson built from first principles, and the topic becomes the first node. Everything you ask about next connects to it.</p>
+        <div class="examples" id="gExamples"></div>
+      </div>
+    </div>
+
+    <div class="hud" id="gAsk">
+      <div class="chips" id="gAsks" aria-live="polite"></div>
+      <form id="askForm">
+        <label class="sr" for="askText">What do you want to understand?</label>
+        <input id="askText" maxlength="400" autocomplete="off" placeholder="Ask about any topic in AI or mathematics…">
+        <button class="primary" id="askGo" type="submit">Learn</button>
+      </form>
+      <div class="err" id="askErr" role="alert"></div>
+    </div>
+
+    <div class="hud hidden" id="gCard" role="dialog" aria-label="Topic details"></div>
+  </div>
+
+  <aside id="gList" aria-label="Your topics">
+    <div class="hd"><h3>Your topics</h3><small id="gCount"></small><button id="gListX" aria-label="Hide your topics" title="Hide">&times;</button></div>
+    <div id="gListBody"></div>
+  </aside>
+  <div id="gTip" class="hidden"></div>
+</div>
+
+<div id="learn" class="hidden">
+  <div class="topicbar"><button id="back" aria-label="Back to the graph">&#9664; graph</button><h1 id="topicTitle"></h1>
+    <div class="seg"><button id="tabLesson" class="on">lesson</button><button id="tabWork">work it out yourself</button></div></div>
+  <div class="study">
+    <div class="rail">
+      <fieldset class="box" id="connBox"><legend>connected topics</legend><div class="conn" id="conn"></div></fieldset>
+      <fieldset class="box"><legend>agents on this topic</legend><div class="flow" id="flow"></div></fieldset>
+      <fieldset class="box" id="tocBox"><legend>lesson</legend><div class="toc" id="toc"></div></fieldset>
+      <fieldset class="box"><legend>session log</legend><div class="log" id="log"></div></fieldset>
+    </div>
+    <div>
+      <div id="lessonTab"><div id="lesson"></div></div>
+      <div class="work hidden" id="workTab">
+        <fieldset class="box"><legend>derivation map · what you start with at the top, the result at the bottom</legend><div id="graph"></div>
+          <div id="nodeDetail" class="dim">Click a box to read it in full.</div>
+          <div class="keys"><span class="c-blue">given</span><span class="c-green">you derived it</span><span class="c-purple">shown to you</span><span class="c-orange">current step</span><span class="c-dim">not yet</span></div>
+          <div class="row" style="margin-top:12px"><div class="bar c-green"><i id="progress" style="width:0"></i></div></div>
+        </fieldset>
+        <fieldset class="box c-purple"><legend>tutor</legend>
+          <div id="tutorWait" class="wait hidden">The tutor is being prepared for this topic. It opens as soon as the lesson plan is written.</div>
+          <div class="row" style="margin-bottom:12px"><button id="explainBtn">show every step</button><span class="dim">or work each one out below</span></div>
+          <div id="explain" class="hidden"></div>
+          <div id="quiz" class="hidden"></div>
+          <div id="chat"></div>
+          <div class="row"><input id="answer" placeholder="your answer" maxlength="2000"><button class="primary" id="send">send</button></div>
+          <div class="row" style="margin-top:8px"><button id="hint">hint</button><button id="reveal">show me</button><span class="err" id="chatErr" role="alert"></span></div>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="stats" class="hidden"><div class="two">
+  <fieldset class="box"><legend>derivation builder · latest eval run</legend><div id="evalBox" class="dim">none yet</div></fieldset>
+  <div><fieldset class="box"><legend>knowledge graph</legend><div id="kgBox"></div></fieldset>
+       <fieldset class="box"><legend>tutoring</legend><div id="tutorBox"></div></fieldset>
+       <fieldset class="box"><legend>failure catalogue</legend><div id="failBox"></div></fieldset></div>
+</div></div>
+
+<div id="data" class="hidden"><fieldset class="box"><legend>everything stored about you</legend>
+  <pre id="dataBox" style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px"></pre>
+  <button id="deleteMe">delete my account and data</button></fieldset></div>
+
+</main>
+<div class="status"><span class="cmd" id="cmd"></span><span id="chips"></span></div>
+<noscript><p style="padding:20px">LePenseur needs JavaScript.</p></noscript>
+</body>
+</html>

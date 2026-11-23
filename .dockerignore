@@ -1,0 +1,13 @@
+.venv
+.git
+.github
+.env
+*.db
+!seed.db
+tests
+docs
+evals
+__pycache__
+.pytest_cache
+.claude
+*.md

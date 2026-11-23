@@ -1,0 +1,14 @@
+title = "Logistic regression gradient"
+suite = "dev"
+target = "For p = sigmoid(w^T x) and loss L = -(y log p + (1 - y) log(1 - p)), the gradient dL/dw equals (p - y) x."
+knowledge = "single-variable calculus, vectors"
+
+# Intermediate statements a correct derivation should contain. Drafted by Claude on 2026-11-16,
+# independently of the Nemotron models that build the derivations. Not yet reviewed by a person.
+key_claims = [
+    "The derivative of sigmoid(a) with respect to a is sigmoid(a) (1 - sigmoid(a)).",
+    "dL/dp = -y / p + (1 - y) / (1 - p).",
+    "With a = w^T x, dL/da = p - y.",
+    "The gradient of a = w^T x with respect to w is x.",
+    "By the chain rule, dL/dw = (dL/dp) (dp/da) (da/dw).",
+]

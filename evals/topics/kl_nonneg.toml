@@ -1,0 +1,14 @@
+title = "Non-negativity of KL divergence"
+suite = "dev"
+target = "For discrete distributions p and q, KL(p || q) = sum_i p_i log(p_i / q_i) is greater than or equal to 0, with equality only when p = q."
+knowledge = "logarithms, probability distributions, convex functions"
+
+# Intermediate statements a correct derivation should contain. Drafted by Claude on 2026-11-16,
+# independently of the Nemotron models that build the derivations. Not yet reviewed by a person.
+key_claims = [
+    "log t <= t - 1 for all t > 0, with equality only at t = 1 (equivalently, -log is convex and Jensen applies).",
+    "KL(p || q) = - sum_i p_i log(q_i / p_i).",
+    "sum_i p_i (q_i / p_i - 1) = sum_i q_i - sum_i p_i = 0 (at most 0 when summing only where p_i > 0).",
+    "Applying log t <= t - 1 with t = q_i / p_i gives - KL(p || q) <= 0.",
+    "Equality holds only if q_i / p_i = 1 for every i with p_i > 0, that is p = q.",
+]

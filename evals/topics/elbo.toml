@@ -1,0 +1,14 @@
+title = "ELBO derivation"
+suite = "heldout"
+target = "For any distribution q(z), log p(x) is greater than or equal to E_q[log p(x, z)] - E_q[log q(z)]."
+knowledge = "probability, expectation, logarithms"
+
+# Intermediate statements a correct derivation should contain. Drafted by Claude on 2026-11-16,
+# independently of the Nemotron models that build the derivations. Not yet reviewed by a person.
+key_claims = [
+    "p(x) = integral of p(x, z) dz (marginalisation over z).",
+    "p(x) = E_q[p(x, z) / q(z)] for any q(z) that is positive wherever p(x, z) is.",
+    "Jensen's inequality: because log is concave, log E[X] >= E[log X].",
+    "log p(x) >= E_q[log(p(x, z) / q(z))].",
+    "log(p(x, z) / q(z)) = log p(x, z) - log q(z).",
+]

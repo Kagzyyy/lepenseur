@@ -1,0 +1,14 @@
+title = "Policy gradient theorem"
+suite = "heldout"
+target = "For a policy pi_theta, the gradient of expected return J(theta) equals E[ sum_t grad_theta log pi_theta(a_t|s_t) * G_t ]."
+knowledge = "expectation, single-variable calculus, Markov decision process definitions"
+
+# Intermediate statements a correct derivation should contain. Drafted by Claude on 2026-11-16,
+# independently of the Nemotron models that build the derivations. Not yet reviewed by a person.
+key_claims = [
+    "J(theta) = sum over trajectories tau of P(tau; theta) R(tau).",
+    "The log-derivative identity: grad P(tau; theta) = P(tau; theta) grad log P(tau; theta).",
+    "log P(tau; theta) = log p(s_0) + sum_t log pi_theta(a_t|s_t) + sum_t log P(s_{t+1}|s_t, a_t).",
+    "The initial-state and transition terms do not depend on theta, so grad log P(tau; theta) = sum_t grad log pi_theta(a_t|s_t).",
+    "Rewards before time t do not depend on a_t, so the full return can be replaced by the return from t onwards, G_t.",
+]

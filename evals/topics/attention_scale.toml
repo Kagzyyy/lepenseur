@@ -1,0 +1,14 @@
+title = "Why attention scales by sqrt(d)"
+suite = "heldout"
+target = "If the components of q and k are independent with mean 0 and variance 1, then the dot product q^T k has mean 0 and variance d, so dividing by sqrt(d) gives variance 1."
+knowledge = "expectation and variance of random variables"
+
+# Intermediate statements a correct derivation should contain. Drafted by Claude on 2026-11-16,
+# independently of the Nemotron models that build the derivations. Not yet reviewed by a person.
+key_claims = [
+    "For independent q_i and k_i with mean 0, E[q_i k_i] = E[q_i] E[k_i] = 0.",
+    "For independent q_i and k_i with mean 0 and variance 1, Var(q_i k_i) = E[q_i^2] E[k_i^2] = 1.",
+    "The dot product q^T k is the sum of d terms q_i k_i.",
+    "The variance of a sum of independent random variables is the sum of their variances.",
+    "Var(c X) = c^2 Var(X), so dividing by sqrt(d) divides the variance by d.",
+]

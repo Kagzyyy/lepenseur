@@ -1,0 +1,50 @@
+# Roles use logical model names. Each provider maps a logical name to its own model id.
+# Providers are tried in order; one that fails or is rate-limited is skipped for a while
+# and the next one is used. A provider whose key variable is not set is ignored.
+
+[models]
+default = "big"
+# A different model from the deriver: the Critic is where independence matters most.
+critic = "small"
+# Interactive roles run on the small model: the big one took ~90 s for a lesson part, the small one ~10 s.
+# The big model stays on the background checks (deriver, verifier, reviewer, fixer), where speed matters less.
+scoper = "small"
+linker = "small"
+outliner = "small"
+teacher_foundations = "small"
+teacher_derivation = "small"
+teacher_practice = "small"
+typesetter = "small"
+grader = "small"
+teachback_grader = "small"
+
+[[providers]]
+name = "nvidia"
+base_url = "https://integrate.api.nvidia.com/v1"
+api_key_env = "NVIDIA_API_KEY"
+min_request_interval = 0.5           # seconds between requests (2.0 made parallel lesson writers queue behind each other)
+max_retries = 4
+timeout_s = 180
+models = { big = "nvidia/nemotron-3-ultra-550b-a55b", small = "nvidia/nemotron-3.5-lightning-30b-a3b" }
+
+[[providers]]
+name = "openrouter"                  # free tier: 20 requests a minute, 50 a day
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+min_request_interval = 3.0
+max_retries = 2
+timeout_s = 180
+models = { big = "nvidia/nemotron-3-ultra-550b-a55b:free", small = "nvidia/nemotron-3.5-lightning:free" }
+
+[budgets]
+# DESIGN.md proposes depth 5 / 40 nodes. 12 nodes truncated the second real topic,
+# so the cap is 20; depth stays at 3 to keep a full suite run within a few hours.
+max_depth = 3
+max_nodes = 20
+max_repairs = 2
+max_agent_steps = 8
+max_build_tokens = 0                 # 0 = no ceiling
+
+[sandbox]
+timeout_s = 20
+memory_mb = 512

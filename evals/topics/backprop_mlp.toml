@@ -1,0 +1,14 @@
+title = "Backpropagation in a two-layer MLP"
+suite = "dev"
+target = "For a network y = W2 * tanh(W1 x) with squared-error loss L = 0.5 * ||y - t||^2, the gradient with respect to W1 is ((W2^T (y - t)) * (1 - tanh(W1 x)^2)) x^T, where * is elementwise."
+knowledge = "single-variable calculus, matrix multiplication"
+
+# Intermediate statements a correct derivation should contain. Drafted by Claude on 2026-11-16,
+# independently of the Nemotron models that build the derivations. Not yet reviewed by a person.
+key_claims = [
+    "The gradient of L = 0.5 ||y - t||^2 with respect to y is y - t.",
+    "With h = tanh(W1 x) and y = W2 h, the gradient of L with respect to h is W2^T (y - t).",
+    "The derivative of tanh(a) with respect to a is 1 - tanh(a)^2.",
+    "With a = W1 x, the gradient of L with respect to a is (W2^T (y - t)) * (1 - tanh(a)^2) elementwise.",
+    "If a = W1 x and the gradient of L with respect to a is delta, then the gradient with respect to W1 is delta x^T.",
+]

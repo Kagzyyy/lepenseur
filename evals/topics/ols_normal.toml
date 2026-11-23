@@ -1,0 +1,14 @@
+title = "OLS normal equations"
+suite = "dev"
+target = "The vector w minimising ||X w - y||^2 satisfies X^T X w = X^T y."
+knowledge = "matrix multiplication, single-variable calculus"
+
+# Intermediate statements a correct derivation should contain. Drafted by Claude on 2026-11-16,
+# independently of the Nemotron models that build the derivations. Not yet reviewed by a person.
+key_claims = [
+    "||X w - y||^2 = w^T X^T X w - 2 w^T X^T y + y^T y.",
+    "The gradient of w^T A w with respect to w is 2 A w when A is symmetric.",
+    "The gradient of w^T b with respect to w is b.",
+    "The gradient of ||X w - y||^2 with respect to w is 2 X^T X w - 2 X^T y.",
+    "At a minimiser the gradient is zero.",
+]

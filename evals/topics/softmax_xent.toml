@@ -1,0 +1,14 @@
+title = "Gradient of softmax cross-entropy"
+suite = "dev"
+target = "For p = softmax(z) and loss L = -sum_i y_i log p_i with one-hot y, the gradient dL/dz equals p - y."
+knowledge = "single-variable calculus, logarithms, vectors"
+
+# Intermediate statements a correct derivation should contain. Drafted by Claude on 2026-11-16,
+# independently of the Nemotron models that build the derivations. Not yet reviewed by a person.
+key_claims = [
+    "p_i = exp(z_i) / sum_k exp(z_k).",
+    "d p_i / d z_j = p_i (delta_ij - p_j).",
+    "d log p_i / d z_j = delta_ij - p_j.",
+    "dL/dz_j = - sum_i y_i (delta_ij - p_j).",
+    "sum_i y_i = 1 for a one-hot y, so dL/dz_j = p_j - y_j.",
+]

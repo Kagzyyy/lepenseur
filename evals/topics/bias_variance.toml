@@ -1,0 +1,14 @@
+title = "Bias-variance decomposition"
+suite = "dev"
+target = "For y = f(x) + eps with E[eps] = 0 and Var(eps) = s^2, the expected squared error of an estimator g at x is (E[g(x)] - f(x))^2 + Var(g(x)) + s^2."
+knowledge = "expectation and variance of random variables"
+
+# Intermediate statements a correct derivation should contain. Drafted by Claude on 2026-11-16,
+# independently of the Nemotron models that build the derivations. Not yet reviewed by a person.
+key_claims = [
+    "y - g(x) can be written as (f(x) - E[g(x)]) + (E[g(x)] - g(x)) + eps.",
+    "E[(g(x) - E[g(x)])^2] = Var(g(x)).",
+    "The cross terms vanish because E[eps] = 0 and eps is independent of g(x), and E[g(x) - E[g(x)]] = 0.",
+    "E[eps^2] = Var(eps) = s^2 because E[eps] = 0.",
+    "(E[g(x)] - f(x))^2 is a constant, the squared bias.",
+]
