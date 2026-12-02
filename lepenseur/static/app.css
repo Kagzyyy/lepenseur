@@ -273,3 +273,9 @@ table{border-collapse:collapse;width:100%}td{padding:4px 8px 4px 0;border-bottom
   #logout{margin-left:4px;padding:6px 8px}.brand{letter-spacing:.08em;font-size:13px}
 }
 #gSearch>*,#gList>*{flex:none}#gList #gListBody{flex:none}
+
+.boot{display:grid;place-content:center;justify-items:center;gap:16px;min-height:50vh;color:var(--dim)}.boot p{max-width:42ch;text-align:center;margin:0;font-size:14px}
+.spin{width:36px;height:36px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--orange);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+/* the spinner keeps turning under reduced motion, only slower: a still ring reads as a frozen page */
+@media(prefers-reduced-motion:reduce){.spin{animation:spin 2.4s linear infinite!important}}

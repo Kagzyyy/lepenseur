@@ -99,8 +99,18 @@ function setUser(name) {
   if (!name) { G = null; knownMine = null; awaiting = false; shownId = null; if (kg) kg.setData({nodes: [], edges: [], areas: []}); }
 }
 async function boot() {
-  try { setUser((await api('/me')).username); await showGraph(); }
-  catch { setUser(null); show('auth'); }
+  // The free backend sleeps when idle and can take up to a minute to wake. Say so, and keep trying:
+  // only a real 401 means "not signed in", anything else (a gateway error, a timeout) means "not up yet".
+  const slow = setTimeout(() => { $('bootMsg').textContent = 'Waking the server. The free host sleeps when idle, so the first visit can take up to a minute.'; }, 2500);
+  try {
+    for (let attempt = 0; ; attempt++) {
+      try { setUser((await api('/me')).username); await showGraph(); return; }
+      catch (e) {
+        if (e.status === 401 || attempt >= 14) { setUser(null); show('auth'); return; }
+        await new Promise(r => setTimeout(r, 4000));
+      }
+    }
+  } finally { clearTimeout(slow); $('boot').classList.add('hidden'); }
 }
 async function auth(kind) {
   $('authErr').textContent = '';
